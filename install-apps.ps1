@@ -10,7 +10,6 @@ $apps = @(
   "nathancorvussolis.corvusskk",
   "Vivaldi.Vivaldi",
   "Logitech.GHUB",
-  "Notion.Notion",
   "Obsidian.Obsidian",
   "Git.Git",
   "Microsoft.PowerToys",
