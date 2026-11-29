@@ -93,12 +93,19 @@ for path in "$DOTFILES_DIR/config/"*; do
 
   # 例外：gitディレクトリは~/.gitconfigとして貼る
   [ "$name" == "git" ] && continue
+  # 例外：claudeディレクトリは~/.claude配下に個別に貼る
+  [ "$name" == "claude" ] && continue
 
   deploy_link "$path" "$HOME/.config/$name"
 done
 
 # 例外的なファイル（ホーム直下）の処理
 deploy_link "$DOTFILES_DIR/config/git/config" "$HOME/.gitconfig"
+
+# Claude Codeの設定（~/.claudeには認証情報や履歴もあるため、管理対象だけ個別に貼る）
+for f in settings.json CLAUDE.md; do
+  [ -e "$DOTFILES_DIR/config/claude/$f" ] && deploy_link "$DOTFILES_DIR/config/claude/$f" "$HOME/.claude/$f"
+done
 
 #
 # === 5. Fishシェルのセットアップ ===
