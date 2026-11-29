@@ -112,6 +112,11 @@ deploy_link "$DOTFILES_DIR/config/git/config" "$HOME/.gitconfig"
 for f in settings.json CLAUDE.md; do
   [ -e "$DOTFILES_DIR/config/claude/$f" ] && deploy_link "$DOTFILES_DIR/config/claude/$f" "$HOME/.claude/$f"
 done
+# Skills（~/.claude/skillsには同期されたskillもあるため、skillごとに貼る）
+for skill in "$DOTFILES_DIR/config/claude/skills/"*; do
+  [ -d "$skill" ] || continue
+  deploy_link "$skill" "$HOME/.claude/skills/$(basename "$skill")"
+done
 
 #
 # === 5. Fishシェルのセットアップ ===

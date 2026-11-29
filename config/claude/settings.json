@@ -1,8 +1,10 @@
 {
   "theme": "auto",
+  "language": "japanese",
   "permissions": {
     "blockReadsOutsideWorkingDirectories": true,
     "blockWritesOutsideWorkingDirectories": true,
+    "additionalDirectories": ["/mnt/c/Users/fiore/obsidian_vault/00_Inbox/"],
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable",
     "ask": [
@@ -31,7 +33,6 @@
       "Edit(~/.aws/**)"
     ]
   },
-  "language": "japanese",
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
