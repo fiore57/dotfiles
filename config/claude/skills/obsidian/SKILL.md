@@ -1,7 +1,6 @@
 ---
 name: obsidian
 description: 作業中に得た知識や知見をObsidianのInboxに記録する
-disable-model-invocation: true
 ---
 
 ## 保存先
