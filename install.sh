@@ -61,6 +61,12 @@ if ! command -v tldr &> /dev/null; then
   tldr --update
 fi
 
+# Claude Codeのインストール（公式ネイティブインストーラ、~/.local/bin/claudeに入る）
+if ! command -v claude &> /dev/null && [ ! -x "$HOME/.local/bin/claude" ]; then
+  echo "ℹ️ Installing Claude Code..."
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+
 #
 # === 4. 設定ファイルのリンク作成 ===
 #
